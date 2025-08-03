@@ -1,7 +1,7 @@
 import { getBlog, getBlogsBySlug } from "@/lib/handlers";
 import { notFound } from "next/navigation";
 
-export const revalidate = 60 * 5;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const allBlogSlugs = await getBlogsBySlug();
@@ -17,7 +17,7 @@ interface Params {
 export default async function BlogDetailPage({ params }: Params) {
   const { slug } = await params;
 
-  const blog = await getBlog(slug);
+  const blog:any = await getBlog(slug);
 
   if (!blog) return notFound();
 
